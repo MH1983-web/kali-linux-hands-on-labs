@@ -1,5 +1,7 @@
 # Kali Linux Hands-on Labs
 
+[![Kali lab validation](https://github.com/MH1983-web/kali-linux-hands-on-labs/actions/workflows/validate.yml/badge.svg)](https://github.com/MH1983-web/kali-linux-hands-on-labs/actions/workflows/validate.yml)
+
 **Learn current Kali tools, practice on your own local lab, and verify what you found.**
 
 A free, beginner-friendly learning repository by Mohammad Muedul Haque. It combines detailed guides for **18 tools**, **8 guided labs**, generated practice evidence, an answer checker, and real-tool integration tests on the official **Kali Rolling** container. No paid accounts or AI API keys are required.
@@ -88,3 +90,19 @@ CI runs core checks and the full tool suite in an official `kalilinux/kali-rolli
 Only assess systems you own or are explicitly authorized to assess. All network commands in these labs target the bundled loopback service. Keep real customer files, credentials, private repositories and assessment evidence outside this public repository. `generated/`, `outputs/` and personal answers/reports are ignored by Git. Git ignores are not a secret detector; review staged files before publishing a fork.
 
 This independent learning project is not affiliated with or endorsed by Kali Linux, OffSec, or the tool maintainers. MIT license. Contributions should use original explanations and synthetic examples; see [contributing](CONTRIBUTING.md).
+
+## More practical learning projects
+
+Choose a project by the problem you want to solve. These are independent public projects; none requires access to private repositories.
+
+| Need | Project |
+|---|---|
+| Analyse saved security evidence | [Python security analysis toolkit](https://github.com/MH1983-web/aidid-security-research-toolkit) |
+| Practise Linux recovery and verification | [Linux recovery verifier](https://github.com/MH1983-web/aidid-linux-recovery-verifier) |
+| Learn human-feedback and annotation work | [AI training freelance starter kit](https://github.com/MH1983-web/ai-training-freelance-starter-kit) |
+| Clean CSV files without uploading them | [CSV Rescue — open the free app](https://mh1983-web.github.io/csv-rescue/) |
+| Study post-quantum cryptography | [PQC and TLS learning roadmap](https://github.com/MH1983-web/pqc-tls-learning-lab) |
+| Troubleshoot a Kali VM's connectivity | [Kali network recovery guide](https://github.com/MH1983-web/-kali-network-recovery-example-) |
+| Plan and maintain a VirtualBox lab | [VirtualBox network playbook](https://github.com/MH1983-web/virtualbox-network-playbook) |
+
+Found a confusing instruction? Open an issue with the lab number, package version, expected result and actual result, using synthetic evidence only. Star or share the repository if it helped you; contributions should improve reproducibility and beginner understanding.
