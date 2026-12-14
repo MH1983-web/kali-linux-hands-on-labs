@@ -20,7 +20,7 @@ curl --noproxy '*' -sS http://127.0.0.1:8765/health | jq .
 **Goal:** compare [Nmap](docs/NETWORK.md#nmap) and [RustScan](docs/NETWORK.md#rustscan), without elevated privileges.
 
 ```bash
-nmap -sT -Pn -n -p 8765 --max-retries 0 -oX outputs/nmap.xml 127.0.0.1
+nmap --unprivileged -sT -Pn -n -p 8765 --max-retries 0 -oX outputs/nmap.xml 127.0.0.1
 rustscan -n -a 127.0.0.1 -p 8765 -b 1 -t 1000 --scripts none
 ```
 
