@@ -7,10 +7,10 @@ Start with [setup](SETUP.md). Run `python3 lab.py init` and leave `python3 lab.p
 **Purpose:** identify reachable ports and investigate services within an authorized scope. A port is a numbered endpoint for a service; an open TCP port means a program accepted a connection. It does not prove that the program is vulnerable.
 
 ```bash
-nmap -sT -Pn -n -p 8765 --max-retries 0 -oX outputs/nmap.xml 127.0.0.1
+nmap --unprivileged -sT -Pn -n -p 8765 --max-retries 0 -oX outputs/nmap.xml 127.0.0.1
 ```
 
-`-sT` uses ordinary TCP connections without raw-packet privileges. `-Pn` skips host discovery; `-n` skips DNS lookups; `-p` limits the test to one port. `-oX` saves machine-readable evidence. Expect `8765/tcp open`. Stop the lab server and repeat: the port should be closed unless another local program uses it. Avoid broad port ranges until you understand scope and traffic volume. Service names inferred from port numbers are guesses; version detection is a separate operation.
+`--unprivileged` prevents Nmap from assuming raw-packet privileges even when a container runs as root. `-sT` uses ordinary TCP connections without raw-packet privileges. `-Pn` skips host discovery; `-n` skips DNS lookups; `-p` limits the test to one port. `-oX` saves machine-readable evidence. Expect `8765/tcp open`. Stop the lab server and repeat: the port should be closed unless another local program uses it. Avoid broad port ranges until you understand scope and traffic volume. Service names inferred from port numbers are guesses; version detection is a separate operation.
 
 **Practice:** explain why `open` describes reachability, not exploitability. Compare the two saved results. **Common error:** scanning a different VM's loopback scans that VM itself.
 
