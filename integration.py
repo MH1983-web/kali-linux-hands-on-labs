@@ -67,7 +67,7 @@ def main(argv=None):
 
     def nmap():
         file=run_dir/'nmap.xml'
-        execute(['nmap','-sT','-Pn','-n','-p',str(port),'--max-retries','0','-oX',str(file),'127.0.0.1'])
+        execute(['nmap','--unprivileged','-sT','-Pn','-n','-p',str(port),'--max-retries','0','-oX',str(file),'127.0.0.1'])
         root=ET.parse(file).getroot()
         assert root.find(f".//port[@portid='{port}']/state").get('state')=='open'
 
@@ -152,6 +152,8 @@ def main(argv=None):
             item['evidence_sha256']=hashlib.sha256(log.read_bytes()).hexdigest()
             report['results'].append(item)
             print(name+': '+item['status'],flush=True)
+            if 'error' in item:
+                print('Detail: '+item['error'],flush=True)
         if shutil.which('dpkg-query'):
             r=subprocess.run(['dpkg-query','-W','-f=${Package}\t${Version}\n'],capture_output=True,text=True,timeout=20)
             (run_dir/'package-versions.tsv').write_text(r.stdout)
