@@ -1,0 +1,9 @@
+generated/
+outputs/
+__pycache__/
+*.pyc
+.venv/
+my-answers.json
+my-report.md
+*.pot
+.env
