@@ -7,3 +7,8 @@ my-answers.json
 my-report.md
 *.pot
 .env
+.env.*
+*.pem
+*.key
+*.pcap
+*.pcapng
