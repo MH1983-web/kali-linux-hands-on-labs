@@ -1,0 +1,42 @@
+name: Kali lab validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  kali:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container:
+      image: kalilinux/kali-rolling
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install official Kali packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git python3 curl openssl jq nmap rustscan ffuf katana nuclei sqlmap tshark tcpdump john yara libimage-exiftool-perl qsreplace python3-scapy
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Core tests and publication checks
+        run: |
+          python3 lab.py init
+          python3 -m unittest discover -s tests -v
+          python3 validate.py
+      - name: Real tools against local fixtures
+        run: python3 integration.py
+      - name: Recheck fixture integrity
+        run: python3 lab.py verify
+      - name: Preserve synthetic test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kali-integration-evidence
+          path: outputs/run-*/
+          retention-days: 7
+          if-no-files-found: ignore
