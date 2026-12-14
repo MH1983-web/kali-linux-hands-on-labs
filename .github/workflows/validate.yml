@@ -19,8 +19,15 @@ jobs:
       - name: Install official Kali packages
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git python3 curl openssl jq nmap rustscan ffuf katana nuclei sqlmap tshark tcpdump john yara libimage-exiftool-perl qsreplace python3-scapy
-      - uses: actions/checkout@v4
+          apt-get install -y --no-install-recommends ca-certificates git libcap2-bin python3 curl openssl jq nmap rustscan ffuf katana nuclei sqlmap tshark tcpdump john yara libimage-exiftool-perl qsreplace python3-scapy
+      - name: Use unprivileged Nmap in this disposable container
+        run: |
+          # Kali's executable capabilities can exceed a container's bounding set.
+          # Remove them in this container rather than granting host capabilities.
+          if [ -n "$(getcap /usr/lib/nmap/nmap)" ]; then
+            setcap -r /usr/lib/nmap/nmap
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Core tests and publication checks
@@ -34,7 +41,7 @@ jobs:
         run: python3 lab.py verify
       - name: Preserve synthetic test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kali-integration-evidence
           path: outputs/run-*/
